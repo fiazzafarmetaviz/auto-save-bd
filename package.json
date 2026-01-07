@@ -1,0 +1,68 @@
+{
+  "name": "auto-save-bd",
+  "displayName": "Brilliant Directories Widgets Sync",
+  "description": "Sync files with Brilliant Directories Widgets - Manage API keys and domains for folder-specific widget synchronization",
+  "version": "1.0.3",
+  "publisher": "auto-save-bd",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:autoSaveBd.openSettings"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autoSaveBd.openSettings",
+        "title": "Open API Settings"
+      }
+    ],
+    "fileDecorations": {
+      "patterns": [
+        {
+          "pattern": "**/*",
+          "scheme": "file"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Auto Save BD",
+      "properties": {
+        "autoSaveBd.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for Auto Save BD"
+        },
+        "autoSaveBd.domain": {
+          "type": "string",
+          "default": "",
+          "description": "Domain for Auto Save BD"
+        },
+        "autoSaveBd.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Auto Save BD"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "echo 'Extension ready'"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [
+    "api",
+    "settings",
+    "configuration"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

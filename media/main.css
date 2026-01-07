@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--vscode-editor-background);
+    color: var(--vscode-editor-foreground);
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: var(--vscode-textLink-foreground);
+    margin-bottom: 30px;
+    font-size: 24px;
+    border-bottom: 2px solid var(--vscode-textLink-foreground);
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: var(--vscode-textLink-foreground);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.status-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: var(--vscode-editorWidget-background);
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: #4CAF50;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+#statusText {
+    font-weight: 500;
+}
+
+.status-enabled {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.status-disabled {
+    color: #f44336;
+    font-weight: bold;
+}
+
+.status-not-configured {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.form-section {
+    background-color: var(--vscode-editorWidget-background);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--vscode-editor-foreground);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--vscode-input-border);
+    border-radius: 4px;
+    background-color: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    font-size: 14px;
+    padding-right: 40px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--vscode-textLink-foreground);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    color: var(--vscode-editor-foreground);
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 120px;
+}
+
+.btn-primary {
+    background-color: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+
+.btn-primary:hover {
+    background-color: var(--vscode-button-hoverBackground);
+}
+
+.btn-secondary {
+    background-color: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+
+.btn-secondary:hover {
+    background-color: var(--vscode-button-secondaryHoverBackground);
+}
+
+.btn-danger {
+    background-color: #f44336;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #da190b;
+}
+
+.info-section {
+    background-color: var(--vscode-editorWidget-background);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+    margin-top: 20px;
+}
+
+.info-item {
+    margin-bottom: 12px;
+    padding: 10px;
+    background-color: var(--vscode-editor-background);
+    border-radius: 4px;
+    border-left: 3px solid var(--vscode-textLink-foreground);
+}
+
+.info-item strong {
+    color: var(--vscode-textLink-foreground);
+    margin-right: 10px;
+}
+
+.info-item span {
+    color: var(--vscode-editor-foreground);
+}
+
+.folder-section {
+    background-color: var(--vscode-editorWidget-background);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+    margin-top: 20px;
+}
+
+.folder-section h3 {
+    color: var(--vscode-textLink-foreground);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.folder-section p {
+    color: var(--vscode-editor-foreground);
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.folders-list {
+    margin-top: 15px;
+}
+
+.folder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+    background-color: var(--vscode-editor-background);
+    border-radius: 4px;
+    border-left: 3px solid var(--vscode-textLink-foreground);
+}
+
+.folder-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.folder-info {
+    flex: 1;
+}
+
+.folder-info strong {
+    display: block;
+    color: var(--vscode-textLink-foreground);
+    margin-bottom: 5px;
+}
+
+.folder-path {
+    display: block;
+    color: var(--vscode-descriptionForeground);
+    font-size: 12px;
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.folder-settings {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: var(--vscode-editor-foreground);
+}
+
+.folder-settings span {
+    color: var(--vscode-descriptionForeground);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: auto;
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--vscode-button-border, var(--vscode-textLink-foreground));
+    color: var(--vscode-textLink-foreground);
+}
+
+.btn-outline:hover {
+    background-color: var(--vscode-button-hoverBackground, rgba(0, 122, 204, 0.1));
+}
+
+.global-toggle-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: var(--vscode-editorWidget-background);
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+}
+
+.switch-small {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 20px;
+}
+
+.switch-small input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.switch-small .slider-small {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 20px;
+}
+
+.switch-small .slider-small:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.switch-small input:checked + .slider-small {
+    background-color: #4CAF50;
+}
+
+.switch-small input:checked + .slider-small:before {
+    transform: translateX(20px);
+}
+
+.folder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.folder-header strong {
+    flex: 1;
+}
+
+.folder-form {
+    background-color: var(--vscode-editorWidget-background);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--vscode-widget-border);
+    margin-bottom: 20px;
+}
+
+.folder-form h3 {
+    color: var(--vscode-textLink-foreground);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.message-success {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.message-error {
+    background-color: #f44336;
+    color: white;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
